@@ -1,5 +1,55 @@
 # @squarecloud/api-types
 
+## 5.2.0
+
+### Minor Changes
+
+- Brings the types in line with the current Square Cloud API: databases shared with workspaces, outbound connections, AI decisions, workspace icons and member deadlines.
+  
+  **Added**
+  
+  - Types for five new routes:
+    - `POST /v2/ai/decisions`: `RESTPostAPIAIDecisionJSONBody`, `RESTPostAPIAIDecisionResult`, `APIAIDecisionQuestion` and `APIAIDecisionAnswer`.
+    - `GET /v2/apps/{appId}/network/outbound`: `APINetworkOutbound`, `APINetworkOutboundHost` and `APINetworkOutboundPayload`.
+    - `PATCH /v2/workspaces`, which renames a workspace or changes its icon: `RESTPatchAPIWorkspaceJSONBody`, `APIWorkspaceUpdatedResponse`, `APIWorkspaceUpdatedPayload`, `APIWorkspaceIcon`, `WorkspaceIconName` and `WorkspaceIconColor`.
+    - `POST` and `DELETE /v2/workspaces/databases`, which share a database with a workspace and stop sharing it: `RESTPostAPIWorkspaceDatabasesJSONBody` and `RESTDeleteAPIWorkspaceDatabasesJSONBody`.
+  - Types for `POST /v2/ai/chat/completions`: `RESTPostAPIAIChatCompletionJSONBody`, with `stop`, `reasoning_effort`, `stream`, `stream_options` and text parts in `content`, and `RESTPostAPIAIChatCompletionResult`, `APIAIChatMessage`, `APIAIChatTextPart`, `APIAIChatToolCall` and `APIAIReasoningEffort`. `APIAIError` describes the OpenAI-shaped errors of both AI routes.
+  - `RESTGetAPIDatabaseStatusAllQuery` with `workspaceId`, which lists the databases shared with a workspace.
+  - 24 `APIErrorCode` values: `DAILY_RESTORES_LIMIT_REACHED` (429), `UPGRADE_IN_PROGRESS` (409), `ENV_FILE_UNPARSEABLE` (409), `SUBDOMAIN_REQUIRED`, `NOT_A_WEBSITE` and `NO_DOMAIN` (400), `OUTBOUND_UNAVAILABLE` (409) and `OUTBOUND_FAILED` (500), `INVALID_APP_IDS`, `INVALID_DATABASE_IDS`, `DATABASE_ALREADY_IN_WORKSPACE`, `DATABASES_LIMIT_REACHED`, `INVALID_EXPIRES_AT` and `INVALID_ICON` (400), `REAUTH_REQUIRED` (403), and `RETROSPECTIVE_NOT_FOUND` and eight `EXPLORER_*` codes, which only the dashboard gets.
+  - New fields:
+    - `APIWorkspace.databases` (`APIWorkspaceDatabase`), `APIWorkspace.icon` and `APIWorkspace.owner_features` (`APIWorkspaceOwnerFeatures`).
+    - `APIWorkspaceMember.expires_at`, `alerts` and `last_active_at`.
+    - `expires_at` on `RESTPostAPIWorkspaceMembersJSONBody`, and `expires_at` and `alerts` on `RESTPatchAPIWorkspaceMembersJSONBody`.
+    - `RESTPostAPIWorkspaceApplicationsJSONBody.appIds`, which shares 1 to 20 applications at once.
+    - `APIUserPlan.anchor_day`, the day of the month the plan is due.
+    - `APINetworkDNSRecord.proxied`, `optional` and `observed`.
+  
+  **Changed**
+  
+  - `APIDatabase.port` is optional, because a workspace member with the `view` or `manager` role does not get it. Code that reads it needs to handle `undefined`.
+  - `group` of `RESTPatchAPIWorkspaceMembersJSONBody` is optional, since an update can change only the deadline or the alerts.
+  - `appId` of `RESTPostAPIWorkspaceApplicationsJSONBody` is optional, since you send `appId` or `appIds`.
+  - `UPLOAD_BUSY` and `STORAGE_UPLOAD_FAILED` are deprecated. The API no longer sends them. They stay in `APIErrorCode`.
+  - `ACTION_FAILED` is documented with 503 when the server that hosts the resource did not answer and the action may still have run, besides 409.
+  - `CANNOT_SET_SUBDOMAIN` is documented as no longer sent. A website's configuration file without `SUBDOMAIN` gets `SUBDOMAIN_REQUIRED`.
+  - `DatabaseId` documents `<databaseId>-<workspaceId>`, the id a member uses in the database routes for a database shared with a workspace.
+  
+  **Fixed**
+  
+  - The `maintain` role is documented as the developer role, with environment variables, database data, and creating and listing snapshots.
+  - Database memory is documented from the engine's minimum, 512 MB for Redis and 1024 MB for the others, up to 32768 MB, on creation and on update. A memory change is documented as restarting PostgreSQL, MySQL and Redis.
+  - A custom domain is documented as fully set up when every record that is neither `fallback` nor `optional` is `active`.
+  - The custom domain limits are documented as counting only new domains you claim, besides 30 calls every 5 minutes.
+  - The start, stop and restart docs say that a refused action answers 409 and that 503 `ACTION_FAILED` means the server did not answer and the action may have run. They also give the application limit of 20 actions every 15 seconds.
+  - A listed snapshot `url` is documented as possibly having only about 15 minutes left, because listings are cached for up to 45 minutes. The link from creating a snapshot is valid for 1 hour.
+  - The `@see` links of workspaces, environment variables, snapshots, load balancers, the GitHub App, the file content, the database certificate and the database update point at the documentation pages that exist.
+  - `UserPlanName.Free` is typed `"free"` instead of `string`, so it can be assigned to a `UserPlanName`.
+  
+  **Build**
+  
+  - The package is built with tsdown and TypeScript 7 instead of tsup. The exported types and values are the same. Each `.js` and `.mjs` file now imports the constants it re-exports from the file that declares them instead of carrying its own copy, so `APIErrorCode` from `@squarecloud/api-types/v2` and from `@squarecloud/api-types/common/v2` is the same object. Files without code of their own, which declare only types or only re-export, no longer ship a source map, and the package is marked `sideEffects: false`.
+  - Fewer development dependencies, and the ones that had security advisories (`cross-spawn`, `minimatch` and others) are gone. The published package has no dependencies, so installs are not affected.
+
 ## 5.1.0
 
 ### Minor Changes
