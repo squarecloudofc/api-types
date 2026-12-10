@@ -37,8 +37,12 @@ export interface APIDatabase {
 	/** The memory allocated to the database, in MB. */
 	ram: number;
 	type: DatabaseType;
-	/** The TCP port the database listens on. */
-	port: number;
+	/**
+	 * The TCP port the database listens on. It is absent for a workspace
+	 * member whose role does not reach the database's data, which is `view`
+	 * or `manager`.
+	 */
+	port?: number;
 	/** When the database was created. */
 	created_at: ISODateString;
 }
@@ -136,7 +140,7 @@ export type APIDatabaseStatusListPayload = APIPayload<
 /**
  * The TLS file of a database. The database must be running to read it.
  *
- * @see https://docs.squarecloud.app/en/api-reference/endpoint/databases/credentials/certificate
+ * @see https://docs.squarecloud.app/en/api-reference/endpoint/databases/credentials/get_certificate
  */
 export interface APIDatabaseCertificate {
 	/** A base64-encoded PEM that holds the private key followed by the certificate. */

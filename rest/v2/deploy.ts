@@ -48,7 +48,7 @@ export interface RESTPostAPIGithubWebhookResultPayload
  * `GITHUB_NOT_CONNECTED`, `REPOSITORY_NOT_AVAILABLE` or
  * `REPOSITORY_PERMISSION_REQUIRED`.
  *
- * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/deploy/github-app
+ * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/deploy/github-app-link
  */
 export interface RESTPostAPIGithubAppJSONBody {
 	/** The full repository name, such as `octocat/hello-world`. */

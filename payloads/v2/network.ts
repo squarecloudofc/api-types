@@ -176,12 +176,33 @@ export interface APINetworkDNSRecord {
 	 * fully set up.
 	 */
 	fallback?: boolean;
+	/**
+	 * `true` only on the traffic `cname`, when the domain reaches Square
+	 * Cloud through a proxy of your own that already serves HTTPS for it. The
+	 * SSL records are then `optional`.
+	 */
+	proxied?: boolean;
+	/**
+	 * `true` on the SSL `txt` records while the domain is `proxied`. HTTPS
+	 * already works through your proxy, so you need them only if you turn
+	 * the proxy off. It does not count when deciding whether the domain is
+	 * fully set up.
+	 */
+	optional?: boolean;
+	/**
+	 * What public DNS holds for a `txt` record that is not `active` yet, when
+	 * it could be read. `match` means the value is published and the edge
+	 * network validates it within minutes, `mismatch` means the name holds
+	 * another value, usually an old token to replace, and `absent` means
+	 * nothing is published there yet.
+	 */
+	observed?: "match" | "mismatch" | "absent";
 }
 
 /**
  * The DNS records you must create for an application's custom domain, with
  * their current validation state. The domain is fully set up when every
- * record without `fallback` is `active`.
+ * record that is neither `fallback` nor `optional` is `active`.
  *
  * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/network/dns
  */
@@ -189,6 +210,68 @@ export type APINetworkDNS = APINetworkDNSRecord[];
 
 /** The response envelope that carries an {@link APINetworkDNS}. */
 export type APINetworkDNSPayload = APIPayload<APINetworkDNS>;
+
+/**
+ * One hostname the application connected to, as Square Shield saw it on the
+ * server that hosts the application.
+ *
+ * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/network/outbound
+ */
+export interface APINetworkOutboundHost {
+	/** The hostname, or the bare IP address when `source` is `ip`. */
+	host: string;
+	/** A platform Square Shield knows, such as `discord`, or `null`. */
+	platform: string | null;
+	/**
+	 * Where the name came from: `sni`, `quic` or `ech` from the client's
+	 * hello, `dns`, or `ip` when there was no name.
+	 */
+	source: "sni" | "quic" | "ech" | "dns" | "ip" | null;
+	protocol: "tcp" | "quic" | null;
+	/** The new connections in the window. */
+	connections: number;
+	/** The estimated requests per second, or `null` outside the destinations Square Shield watches. */
+	requests_per_second: number | null;
+	/** The bytes sent, or `null` outside the destinations Square Shield watches. */
+	bytes_out: number | null;
+	first_seen: ISODateString | null;
+	last_seen: ISODateString | null;
+	/**
+	 * Up to 3 destinations as `ip:port`. Behind a `squareweb.app` or
+	 * `squarecloud.app` name, an IPv4 address shows only its first and last
+	 * octets, such as `104.XXX.XXX.191:443`.
+	 */
+	destinations: string[];
+	/** `true` when the counts are approximate. */
+	approx: boolean;
+}
+
+/**
+ * The application's outbound connections of the last 15 minutes, one entry
+ * per hostname. It is the other direction of the network logs, which show
+ * the requests that reach the application. A stopped application has no
+ * `hosts`.
+ *
+ * You can read it 10 times a minute per application. A workspace member
+ * needs the `manager` role or above. When the server that hosts the
+ * application does not capture outbound connections, the route fails with
+ * 409 `OUTBOUND_UNAVAILABLE`.
+ *
+ * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/network/outbound
+ */
+export interface APINetworkOutbound {
+	/** The 15-minute window the data covers. */
+	window: { from: ISODateString | null; to: ISODateString | null };
+	/** Up to 64 hostnames. The rest are counted in `other`. */
+	hosts: APINetworkOutboundHost[];
+	/** The hostnames and connections beyond the 64 in `hosts`. */
+	other: { hosts: number; connections: number };
+	/** The new connections in each minute of the window. */
+	connections_per_minute: { at: ISODateString; count: number }[];
+}
+
+/** The response envelope that carries an {@link APINetworkOutbound}. */
+export type APINetworkOutboundPayload = APIPayload<APINetworkOutbound>;
 
 /**
  * The totals of the network error breakdown.
@@ -509,7 +592,7 @@ export type APIAppDomainsPayload = APIPayload<APIAppDomain[]>;
 /**
  * An application that serves a custom domain.
  *
- * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/load-balancers
+ * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/network/load-balancers
  */
 export interface APILoadBalancerApp {
 	id: ApplicationId;
@@ -524,7 +607,7 @@ export interface APILoadBalancerApp {
  * applications, the domain is an active load balancer: the edge spreads
  * traffic across them and fails over when one is offline.
  *
- * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/load-balancers
+ * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/network/load-balancers
  */
 export interface APILoadBalancer {
 	/** The custom domain. */
@@ -537,7 +620,7 @@ export interface APILoadBalancer {
  * Your applications grouped by the custom domain they serve. You can call
  * the listing up to 20 times a minute.
  *
- * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/load-balancers
+ * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/network/load-balancers
  */
 export interface APILoadBalancers {
 	/**

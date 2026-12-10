@@ -6,7 +6,7 @@ import type { APIPayload } from "../../common/v2";
  * An application can have up to 256 variables. Each name can be up to 1024
  * characters and each value up to 4096 characters.
  *
- * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/envs
+ * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/envs/get
  */
 export type APIEnvVars = Record<string, string>;
 

@@ -86,6 +86,8 @@ export const APIErrorCode = {
 	INVALID_ACCESS_TOKEN: "INVALID_ACCESS_TOKEN",
 	/** Returned with 403, or 402 on the user snapshot listing, when your plan does not include the feature, such as custom domains, databases, workspaces or network logs, so upgrade the plan to use it. */
 	UPGRADE_REQUIRED: "UPGRADE_REQUIRED",
+	/** Returned with 403 to a dashboard session that must sign in again before a sensitive change, such as adding a workspace member or setting up the deploy webhook. An API key never gets it. */
+	REAUTH_REQUIRED: "REAUTH_REQUIRED",
 
 	// Rate limiting
 	/** Returned with 429 when you hit the short cooldown of one endpoint, so wait a few seconds and try again. */
@@ -94,6 +96,8 @@ export const APIErrorCode = {
 	RATE_LIMITED: "RATE_LIMITED",
 	/** Returned with 429 when the owner has used the plan's daily snapshot quota, so upgrade the plan or wait for the quota to free up instead of retrying. */
 	DAILY_SNAPSHOTS_LIMIT_REACHED: "DAILY_SNAPSHOTS_LIMIT_REACHED",
+	/** Returned with 429 when the owner has used the day's snapshot restores, which match the plan's daily snapshots and count applications and databases together, so wait for the 24-hour window to move instead of retrying. */
+	DAILY_RESTORES_LIMIT_REACHED: "DAILY_RESTORES_LIMIT_REACHED",
 
 	// Platform availability
 	/** Returned with 503 when the platform's own database is briefly unavailable, so try again in a few seconds. */
@@ -112,7 +116,7 @@ export const APIErrorCode = {
 	INVALID_ID: "INVALID_ID",
 	/** Returned with 400 when the workspace invite code is not valid, so ask the user to generate a new one. */
 	INVALID_CODE: "INVALID_CODE",
-	/** Returned with 400 when a database or workspace name is not 1 to 32 letters, numbers, spaces, hyphens or underscores, so fix the name. */
+	/** Returned with 400 when a database or workspace name is not 1 to 32 letters, numbers, spaces, hyphens or underscores, so fix the name. Workspace names also accept accented letters. */
 	INVALID_NAME: "INVALID_NAME",
 	/** Returned with 400 when a memory value is not a whole number of MB, so send an integer. */
 	INVALID_MEMORY: "INVALID_MEMORY",
@@ -161,13 +165,13 @@ export const APIErrorCode = {
 	LOGS_UNAVAILABLE: "LOGS_UNAVAILABLE",
 
 	// Lifecycle actions (start / stop / restart of apps and databases)
-	/** Returned with 409 when a start, stop or restart fails for a reason the API cannot name, so check the status and logs and try again. */
+	/** Returned with 409 when a start, stop or restart fails for a reason the API cannot name, or with 503 when the server that hosts the resource did not answer and the action may still have run, so check the status and logs before you try again. */
 	ACTION_FAILED: "ACTION_FAILED",
 	/** Returned with 409 when you start an application or database that is already running, so there is nothing to do. */
 	CONTAINER_ALREADY_STARTED: "CONTAINER_ALREADY_STARTED",
 	/** Returned with 409 when you stop an application or database that is already stopped, so there is nothing to do. */
 	CONTAINER_ALREADY_STOPPED: "CONTAINER_ALREADY_STOPPED",
-	/** Returned with 409 when the application is suspended and cannot be started, stopped or restarted, so contact Square Cloud support. */
+	/** Returned with 409 when the application is suspended and cannot be started, stopped, restarted or restored, so contact Square Cloud support. */
 	CONTAINER_TEMPORARILY_SUSPENDED: "CONTAINER_TEMPORARILY_SUSPENDED",
 	/** Returned with 409 when the resource's container is missing, so try again later and contact support if it keeps happening. */
 	CONTAINER_NOT_FOUND: "CONTAINER_NOT_FOUND",
@@ -183,9 +187,19 @@ export const APIErrorCode = {
 	UPLOAD_FAILED: "UPLOAD_FAILED",
 	/** Returned with 400 when the upload was interrupted before it finished, so send the file again. */
 	UPLOAD_ABORTED: "UPLOAD_ABORTED",
-	/** Returned with 503 when upload storage is busy, so try again in a moment. */
+	/**
+	 * Was returned with 503 when upload storage was busy.
+	 *
+	 * @deprecated The API no longer sends this code, because uploads and
+	 * commits no longer go through upload storage.
+	 */
 	UPLOAD_BUSY: "UPLOAD_BUSY",
-	/** Returned with 400 when the uploaded file could not be stored, so try again later. */
+	/**
+	 * Was returned with 400 when the uploaded file could not be stored.
+	 *
+	 * @deprecated The API no longer sends this code, because uploads and
+	 * commits no longer go through upload storage.
+	 */
 	STORAGE_UPLOAD_FAILED: "STORAGE_UPLOAD_FAILED",
 	/** Returned with 400 when a commit could not be applied to the application, so check the file and try again. */
 	COMMIT_FAILED: "COMMIT_FAILED",
@@ -237,6 +251,8 @@ export const APIErrorCode = {
 	STATIC_APP_ENV_NOT_SUPPORTED: "STATIC_APP_ENV_NOT_SUPPORTED",
 	/** Returned with 409 when another request is changing the application's environment variables at the same time, so try again in a moment. */
 	ENV_BUSY: "ENV_BUSY",
+	/** Returned with 409 when the application's environment file has a value whose quotes never close, so it cannot be changed safely. Replace the whole set with `PUT` to rewrite it. */
+	ENV_FILE_UNPARSEABLE: "ENV_FILE_UNPARSEABLE",
 
 	// Deploys / git
 	/** Returned with 400 when the application already has a GitHub repository linked, so unlink it before you link another. */
@@ -269,8 +285,14 @@ export const APIErrorCode = {
 	// Network / domains
 	/** Returned with 400 when the custom domain is not a fully qualified domain name, so send one such as `app.example.com`. */
 	INVALID_DOMAIN: "INVALID_DOMAIN",
-	/** Returned with 400 when the configuration file sets a subdomain that cannot be applied to the application, so remove or change it. */
+	/** Was returned with 400 when the configuration file set a subdomain that could not be applied. No REST route sends it anymore, and a website's configuration file without `SUBDOMAIN` now gets `SUBDOMAIN_REQUIRED`. */
 	CANNOT_SET_SUBDOMAIN: "CANNOT_SET_SUBDOMAIN",
+	/** Returned with 400 when you write the configuration file of a website without its `SUBDOMAIN`, so keep the subdomain in the file. */
+	SUBDOMAIN_REQUIRED: "SUBDOMAIN_REQUIRED",
+	/** Returned with 400 when you attach a custom domain to an application without a subdomain, so set a subdomain in its configuration file first. */
+	NOT_A_WEBSITE: "NOT_A_WEBSITE",
+	/** Returned with 400 when you purge the cache of an application without a domain, such as a bot or a worker, which has no edge cache to purge. */
+	NO_DOMAIN: "NO_DOMAIN",
 	/** Returned with 400 when you ask for the DNS records of an application without a custom domain, so attach a custom domain first. */
 	NO_CUSTOM_DOMAIN: "NO_CUSTOM_DOMAIN",
 	/** Returned with 409 when the domain is attached to an application of another account, or to one your credentials cannot reach, so use another domain. */
@@ -293,6 +315,10 @@ export const APIErrorCode = {
 	UNABLE_TO_FETCH_ERRORS: "UNABLE_TO_FETCH_ERRORS",
 	/** Returned with 500 when network performance data could not be loaded, so try again later. */
 	UNABLE_TO_FETCH_PERFORMANCE: "UNABLE_TO_FETCH_PERFORMANCE",
+	/** Returned with 409 when the server that hosts the application does not capture outbound connections, so the listing is not available for it. */
+	OUTBOUND_UNAVAILABLE: "OUTBOUND_UNAVAILABLE",
+	/** Returned with 500 when the outbound connections could not be read, so try again later. */
+	OUTBOUND_FAILED: "OUTBOUND_FAILED",
 
 	// Realtime
 	/** Returned with 429 when you already have 5 realtime connections open, so close one before you open another. */
@@ -343,6 +369,8 @@ export const APIErrorCode = {
 	RESET_FAILED: "RESET_FAILED",
 	/** Returned with 400 when a database update has neither `name` nor `ram`, so send at least one of them. */
 	NO_UPDATE_DATA: "NO_UPDATE_DATA",
+	/** Returned with 409 when the database is being upgraded to a new version, so nothing changed. Try again once the upgrade ends. */
+	UPGRADE_IN_PROGRESS: "UPGRADE_IN_PROGRESS",
 
 	// Workspaces
 	/** Returned with 404 when the workspace does not exist, or you are not its owner or member as the route requires, so check `workspaceId`. */
@@ -359,18 +387,50 @@ export const APIErrorCode = {
 	MEMBER_ALREADY_ADDED: "MEMBER_ALREADY_ADDED",
 	/** Returned with 400 when the application is already shared with the workspace, so there is nothing to add. */
 	APP_ALREADY_IN_WORKSPACE: "APP_ALREADY_IN_WORKSPACE",
+	/** Returned with 400 when `appIds` is not a list of 1 to 20 application ids, or comes together with `appId`, so send one of the two. */
+	INVALID_APP_IDS: "INVALID_APP_IDS",
+	/** Returned with 400 when every database you share is already shared with the workspace, so there is nothing to add. */
+	DATABASE_ALREADY_IN_WORKSPACE: "DATABASE_ALREADY_IN_WORKSPACE",
+	/** Returned with 400 when the workspace already holds its maximum of 100 databases, so remove one before you share another. */
+	DATABASES_LIMIT_REACHED: "DATABASES_LIMIT_REACHED",
+	/** Returned with 400 when `databaseIds` is not a list of 1 to 20 database ids, comes together with `databaseId`, or neither is sent, so send one of the two. */
+	INVALID_DATABASE_IDS: "INVALID_DATABASE_IDS",
 	/** Returned with 400 when the workspace owner tries to change their own role, which is not allowed. */
 	CANNOT_EDIT_OWNER: "CANNOT_EDIT_OWNER",
 	/** Returned with 400 when the invite code belongs to the workspace owner, who cannot join their own workspace as a member. */
 	CANNOT_INVITE_OWNER: "CANNOT_INVITE_OWNER",
 	/** Returned with 400 when the owner tries to leave their own workspace, so delete the workspace instead. */
 	CANNOT_LEAVE_OWNER: "CANNOT_LEAVE_OWNER",
-	/** Returned with 400 when `group` is not `view`, `manager`, `maintain` or `admin`, so send one of them. */
+	/** Returned with 400 when `group` is not `view`, `manager`, `maintain` or `admin`, or when a member update sends nothing to change, so send one of them. */
 	INVALID_GROUP: "INVALID_GROUP",
+	/** Returned with 400 when a member's `expires_at` is not a date or a date and time with its zone, in the future and at most 365 days ahead, so fix the deadline. */
+	INVALID_EXPIRES_AT: "INVALID_EXPIRES_AT",
+	/** Returned with 400 when the workspace `icon` is not `null` or a `name` and `color` from the accepted lists, so send one of them. */
+	INVALID_ICON: "INVALID_ICON",
 	/** Returned with 500 or 502 when GitHub repository validation fails during a GitHub App link, so try again. */
 	VALIDATION_FAILED: "VALIDATION_FAILED",
 	/** Returned with 504 when GitHub repository validation times out during a GitHub App link, so try again. */
 	VALIDATION_TIMEOUT: "VALIDATION_TIMEOUT",
+
+	// Dashboard only (an API key never gets these)
+	/** Sent by the dashboard's database explorer when it is busy with another request of yours. */
+	EXPLORER_BUSY: "EXPLORER_BUSY",
+	/** Sent by the dashboard's database explorer when a query fails. */
+	EXPLORER_FAILED: "EXPLORER_FAILED",
+	/** Sent by the dashboard's database explorer when its input is not valid. */
+	EXPLORER_INVALID_INPUT: "EXPLORER_INVALID_INPUT",
+	/** Sent by the dashboard's database explorer when a table has no primary key, so its rows cannot be edited there. */
+	EXPLORER_NO_PRIMARY_KEY: "EXPLORER_NO_PRIMARY_KEY",
+	/** Sent by the dashboard's database explorer when the table or collection does not exist. */
+	EXPLORER_NOT_FOUND: "EXPLORER_NOT_FOUND",
+	/** Sent by the dashboard's database explorer when the row does not exist anymore. */
+	EXPLORER_ROW_NOT_FOUND: "EXPLORER_ROW_NOT_FOUND",
+	/** Sent by the dashboard's database explorer when a query takes too long. */
+	EXPLORER_TIMEOUT: "EXPLORER_TIMEOUT",
+	/** Sent by the dashboard's database explorer when it does not support the engine or the operation. */
+	EXPLORER_UNSUPPORTED: "EXPLORER_UNSUPPORTED",
+	/** Sent by the dashboard's yearly retrospective when the account has none. */
+	RETROSPECTIVE_NOT_FOUND: "RETROSPECTIVE_NOT_FOUND",
 
 	// Square Cloud AI agent
 	/** Returned with 429 when the plan's daily AI usage is used up, so wait for the reset at 00:00 UTC. */
@@ -414,6 +474,9 @@ export const ApplicationId = (id: string): ApplicationId => id as ApplicationId;
 
 /**
  * The id of a database, 32 hexadecimal characters.
+ *
+ * To act on a database shared with you through a workspace, append the
+ * workspace id to the database id in the route: `<databaseId>-<workspaceId>`.
  */
 export type DatabaseId = string & Brand<"DatabaseId">;
 /** Marks a plain string as a {@link DatabaseId}. It does not check the value. */

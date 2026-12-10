@@ -1,17 +1,10 @@
 {
+	// TS 7 defaults cover the rest (strict included); tsdown owns the build output
 	"compilerOptions": {
-		"alwaysStrict": true,
 		"lib": ["esnext"],
 		"module": "commonjs",
-		"noUnusedParameters": true,
-		"sourceMap": true,
-		"declaration": true,
-		"declarationMap": true,
 		"noUnusedLocals": true,
-		"removeComments": false,
-		"target": "ES2020",
-		"strictNullChecks": true,
-		"preserveConstEnums": true,
+		"noUnusedParameters": true,
 		"exactOptionalPropertyTypes": true
 	},
 	"include": [

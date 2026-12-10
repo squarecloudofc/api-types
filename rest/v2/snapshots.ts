@@ -29,10 +29,10 @@ export const SnapshotScope = {
  * empty `response`. You can create one snapshot every 5 seconds and one per
  * resource every 3 minutes, within your plan's daily quota.
  *
- * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/snapshots
+ * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/snapshots/create
  */
 export interface RESTPostAPISnapshotResult {
-	/** The signed download URL, valid for 1 hour. It is absent without `snapshots:read`. */
+	/** The signed download URL of the new snapshot, valid for 1 hour. It is absent without `snapshots:read`. */
 	url?: string;
 	/** The signed query string of the download URL. It is absent without `snapshots:read`. */
 	key?: string;

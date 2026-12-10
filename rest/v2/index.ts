@@ -5,6 +5,7 @@
  * @packageDocumentation
  */
 
+export * from "./ai";
 export * from "./application";
 export * from "./database";
 export * from "./deploy";

@@ -33,9 +33,13 @@ export interface RESTGetAPIApplicationStatusQuery {
 /**
  * Response of `POST /v2/apps/{appId}/start`.
  *
- * A start that fails answers 409 with a `code` and no `message`, such as
- * `CONTAINER_ALREADY_STARTED`, `RESTORE_IN_PROGRESS` or `ACTION_FAILED`. You
- * can start an application once every 3 seconds.
+ * A refused start answers 409 with a `code` and no `message`, such as
+ * `CONTAINER_ALREADY_STARTED`, `RESTORE_IN_PROGRESS` or, when the reason is
+ * not known, `ACTION_FAILED`. When the server that hosts the application
+ * did not answer, the call fails with 503 `ACTION_FAILED` instead, and the
+ * application may have started anyway, so check its status before you try
+ * again. You can start an application once every 3 seconds, and 20 times
+ * every 15 seconds across your applications.
  *
  * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/start
  */
@@ -44,10 +48,14 @@ export type RESTPostAPIApplicationStartResultPayload = APIPayloadStatusOnly;
 /**
  * Response of `POST /v2/apps/{appId}/restart`.
  *
- * A restart that fails answers 409 with a `code` and no `message`, such as
- * `RESTORE_IN_PROGRESS` or `ACTION_FAILED`. A restart can also fail later,
- * when the application does not come back up, so check its status and logs
- * afterward. You can restart an application once every 3 seconds.
+ * A refused restart answers 409 with a `code` and no `message`, such as
+ * `RESTORE_IN_PROGRESS` or, when the reason is not known, `ACTION_FAILED`.
+ * When the server that hosts the application did not answer, the call fails
+ * with 503 `ACTION_FAILED` instead, and the application may have restarted
+ * anyway, so check its status before you try again. A restart can also fail
+ * later, when the application does not come back up, so check its status
+ * and logs afterward. You can restart an application once every 3 seconds,
+ * and 20 times every 15 seconds across your applications.
  *
  * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/restart
  */
@@ -56,9 +64,13 @@ export type RESTPostAPIApplicationRestartResultPayload = APIPayloadStatusOnly;
 /**
  * Response of `POST /v2/apps/{appId}/stop`.
  *
- * A stop that fails answers 409 with a `code` and no `message`, such as
- * `CONTAINER_ALREADY_STOPPED`, `RESTORE_IN_PROGRESS` or `ACTION_FAILED`. You
- * can stop an application once every 3 seconds.
+ * A refused stop answers 409 with a `code` and no `message`, such as
+ * `CONTAINER_ALREADY_STOPPED`, `RESTORE_IN_PROGRESS` or, when the reason is
+ * not known, `ACTION_FAILED`. When the server that hosts the application
+ * did not answer, the call fails with 503 `ACTION_FAILED` instead, and the
+ * application may have stopped anyway, so check its status before you try
+ * again. You can stop an application once every 3 seconds, and 20 times
+ * every 15 seconds across your applications.
  *
  * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/stop
  */

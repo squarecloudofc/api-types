@@ -4,8 +4,10 @@ import type { APIPayloadStatusOnly, ISODateString } from "../../common/v2";
  * Body of `POST /v2/apps/{appId}/network/custom`, which sets or removes the
  * application's custom domain.
  *
- * Custom domains are available on the Standard, Pro and Enterprise plans.
- * You can change domains up to 10 times every 5 minutes and 50 times a day.
+ * Custom domains are available on the Standard, Pro and Enterprise plans,
+ * and only for a website: an application without a subdomain fails with 400
+ * `NOT_A_WEBSITE`. You can claim a new domain up to 10 times every 5 minutes
+ * and 50 times a day, and make up to 30 calls every 5 minutes.
  *
  * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/network/custom
  */

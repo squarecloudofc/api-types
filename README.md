@@ -31,7 +31,7 @@ pnpm add @squarecloud/api-types
 
 ## Documentation
 
-The [API reference](https://docs.squarecloud.app/en/api-reference/) describes every route, payload and error code. Most types in this package also link to their page there.
+The [API reference](https://docs.squarecloud.app/en/api-reference/introduction) describes every route, payload and error code. Most types in this package also link to their page there.
 
 ## Getting started
 

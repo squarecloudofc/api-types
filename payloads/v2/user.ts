@@ -67,7 +67,7 @@ export type UserPlanName =
 	| `enterprise-${EnterprisePlanSizes}`;
 /** Builds {@link UserPlanName} values from a tier and a size. */
 export const UserPlanName = {
-	Free: "free",
+	Free: "free" as const,
 	Hobby: (size: HobbyPlanSizes) => `hobby-${size}` as const,
 	Standard: (size: StandardPlanSizes) => `standard-${size}` as const,
 	Pro: (size: ProPlanSizes) => `pro-${size}` as const,
@@ -101,6 +101,13 @@ export interface APIUserPlan {
 	 * is `null` when the account has no active plan.
 	 */
 	duration: number | null;
+	/**
+	 * The day of the month the plan is due, from 1 to 31, in Brasília time.
+	 * Each period ends on this day, or on the last day of a month that does
+	 * not have it. It is absent on a plan that has not renewed since the
+	 * field was introduced, and then the day of `duration` applies.
+	 */
+	anchor_day?: number;
 }
 
 /**

@@ -4,7 +4,7 @@
 	"private": false,
 	"description": "Typings for Square Cloud API",
 	"homepage": "https://github.com/squarecloudofc/api-types#readme",
-	"packageManager": "pnpm@11.5.0",
+	"packageManager": "pnpm@12.28.0",
 	"exports": {
 		"./v*": {
 			"types": "./v*.d.ts",
@@ -33,14 +33,10 @@
 		}
 	},
 	"scripts": {
-		"build": "run-s lint tsc",
-		"clean": "rimraf --glob \"{common,payloads,rest}/**/*.{*js,d.*ts,*map}\" \"{utils,v*}.{*js,d.*ts,*map}\"",
+		"build": "tsdown",
 		"lint": "biome check --fix .",
-		"tsc": "tsup",
 		"check-types": "tsc --noEmit",
-		"prepublishOnly": "run-s clean lint build",
-		"postpublish": "npm run clean",
-		"release": "npm run build && changeset publish"
+		"release": "pnpm build && changeset publish"
 	},
 	"repository": {
 		"type": "git",
@@ -73,16 +69,14 @@
 		"url": "https://github.com/squarecloudofc/api-types/issues"
 	},
 	"files": [
-		"{common,payloads,rest}/**/*.{js,js.map,d.ts,d.ts.map,mjs}",
-		"{utils,v*}.{js,js.map,d.ts,d.ts.map,mjs}"
+		"{common,payloads,rest}/**/*.{js,js.map,d.ts,mjs}",
+		"{utils,v*}.{js,js.map,d.ts,mjs}"
 	],
+	"sideEffects": false,
 	"devDependencies": {
-		"@biomejs/biome": "^2.5.3",
-		"@changesets/cli": "^2.31.0",
-		"@types/node": "^26.1.1",
-		"npm-run-all2": "^9.0.2",
-		"rimraf": "^6.1.3",
-		"tsup": "^8.5.1",
-		"typescript": "^5.9.3"
+		"@biomejs/biome": "^2.6.10",
+		"@changesets/cli": "^3.1.0",
+		"tsdown": "^0.23.9",
+		"typescript": "^7.0.2"
 	}
 }

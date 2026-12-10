@@ -39,7 +39,7 @@ export type APIFileListPayload = APIPayload<APIListedFile[]>;
  * files of up to 10 MB, and a larger file is rejected with 413
  * `FILE_TOO_LARGE`.
  *
- * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/filemanager/read
+ * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/filemanager/content
  */
 export interface APIReadFileBase64 {
 	encoding: "base64";

@@ -120,7 +120,7 @@ export type APIDeploymentCurrentPayload = APIPayload<APIDeploymentCurrent>;
  * The repository and branch linked to an application through the Square
  * Cloud GitHub App.
  *
- * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/deploy/github-app
+ * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/deploy/github-app-link
  */
 export interface APIGithubAppRepository {
 	/** The GitHub repository id. */
@@ -135,7 +135,7 @@ export interface APIGithubAppRepository {
  * The repository linked when you link an application through the Square
  * Cloud GitHub App.
  *
- * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/deploy/github-app
+ * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/deploy/github-app-link
  */
 export interface APIGithubAppLinkResponse {
 	repository: APIGithubAppRepository;
