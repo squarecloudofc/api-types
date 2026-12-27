@@ -1,5 +1,28 @@
 # @squarecloud/api-types
 
+## 5.3.0
+
+### Minor Changes
+
+- The types follow the current Square Cloud API: two-factor authentication in workspaces, images in AI chat and the DNS record that verifies a custom domain.
+  
+  **Added**
+  
+  - `RESTPostAPINetworkCustomDomainResultPayload` has `code`, `message` and `record`, the TXT record to create when the API answers `DOMAIN_NOT_VERIFIED`.
+  - `APIAIChatImagePart`, an image in a user message of `POST /v2/ai/chat/completions`.
+  - `require_2fa` on `RESTPatchAPIWorkspaceJSONBody` and on the workspace payloads, `locked` on the workspaces of `GET /v2/workspaces`, and `two_factor` on `APIWorkspaceMember`.
+  - The `APIErrorCode` values `TWO_FACTOR_REQUIRED` (403), `DOMAIN_NOT_VERIFIED` (403), `DESTINATION_EXISTS` (409) and `SNAPSHOT_TOO_LARGE` (404).
+  
+  **Changed**
+  
+  - `RETROSPECTIVE_NOT_FOUND` is deprecated. The API no longer sends it. It stays in `APIErrorCode`.
+  - The documentation follows the current behavior of the API:
+    - You can read logs up to 60 times a minute across all your applications.
+    - A rename or a move never replaces a file, and it works on folders too.
+    - The deploy webhook also deploys published releases.
+    - A database version that the engine does not list creates its latest version.
+    - `INVALID_SUBDOMAIN` also means that the subdomain is taken.
+
 ## 5.2.0
 
 ### Minor Changes
