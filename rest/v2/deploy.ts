@@ -2,7 +2,8 @@ import type { APIPayloadStatusOnly } from "../../common/v2";
 
 /**
  * Body of `POST /v2/apps/{appId}/deploy/webhook`, which sets up or removes
- * the deploy webhook that deploys the application on each push.
+ * the deploy webhook that deploys the application on each push and each
+ * published release.
  *
  * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/deploy/webhooks
  */

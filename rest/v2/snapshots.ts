@@ -89,8 +89,7 @@ export interface RESTPostAPISnapshotRestoreProcessingResultPayload {
  * @see https://docs.squarecloud.app/en/api-reference/endpoint/databases/snapshots/restore
  */
 export type RESTPostAPISnapshotRestoreResultPayload =
-	| APIPayloadStatusOnly
-	| RESTPostAPISnapshotRestoreProcessingResultPayload;
+	APIPayloadStatusOnly | RESTPostAPISnapshotRestoreProcessingResultPayload;
 
 /**
  * The state of the last snapshot restore. It is `queued` or `running` while
@@ -98,11 +97,7 @@ export type RESTPostAPISnapshotRestoreResultPayload =
  * `none` when there is no recent restore.
  */
 export type SnapshotRestoreState =
-	| "none"
-	| "queued"
-	| "running"
-	| "success"
-	| "error";
+	"none" | "queued" | "running" | "success" | "error";
 
 /**
  * The progress and outcome of the last snapshot restore, part of the

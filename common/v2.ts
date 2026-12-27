@@ -86,6 +86,8 @@ export const APIErrorCode = {
 	INVALID_ACCESS_TOKEN: "INVALID_ACCESS_TOKEN",
 	/** Returned with 403, or 402 on the user snapshot listing, when your plan does not include the feature, such as custom domains, databases, workspaces or network logs, so upgrade the plan to use it. */
 	UPGRADE_REQUIRED: "UPGRADE_REQUIRED",
+	/** Returned with 403 when the workspace requires two-factor authentication and your account does not have it, so turn it on in the dashboard. */
+	TWO_FACTOR_REQUIRED: "TWO_FACTOR_REQUIRED",
 	/** Returned with 403 to a dashboard session that must sign in again before a sensitive change, such as adding a workspace member or setting up the deploy webhook. An API key never gets it. */
 	REAUTH_REQUIRED: "REAUTH_REQUIRED",
 
@@ -118,7 +120,7 @@ export const APIErrorCode = {
 	INVALID_CODE: "INVALID_CODE",
 	/** Returned with 400 when a database or workspace name is not 1 to 32 letters, numbers, spaces, hyphens or underscores, so fix the name. Workspace names also accept accented letters. */
 	INVALID_NAME: "INVALID_NAME",
-	/** Returned with 400 when a memory value is not a whole number of MB, so send an integer. */
+	/** Returned with 400 when a memory value is not a whole number of MB, is over the maximum or, in the configuration file, does not fit your plan, so send a smaller integer. */
 	INVALID_MEMORY: "INVALID_MEMORY",
 	/** Returned when a field of the request fails validation, so check the values you send. */
 	INVALID_INPUT: "INVALID_INPUT",
@@ -209,7 +211,7 @@ export const APIErrorCode = {
 	INVALID_DISPLAY_NAME: "INVALID_DISPLAY_NAME",
 	/** Returned with 400 when the description in the configuration file is not valid, so fix it. */
 	INVALID_DESCRIPTION: "INVALID_DESCRIPTION",
-	/** Returned with 400 when the subdomain in the configuration file is not valid, so fix it. */
+	/** Returned with 400 when the subdomain in the configuration file is not valid, is reserved or is already taken, so choose another one. */
 	INVALID_SUBDOMAIN: "INVALID_SUBDOMAIN",
 	/** Returned with 413 when an upload or commit file is over 100 MB, or a file you read from the file manager is over 10 MB, so use a smaller file. */
 	FILE_TOO_LARGE: "FILE_TOO_LARGE",
@@ -223,6 +225,8 @@ export const APIErrorCode = {
 	SAVE_FAILED: "SAVE_FAILED",
 	/** Returned with 400 when a file could not be renamed or moved, so check both paths and try again. */
 	RENAME_FAILED: "RENAME_FAILED",
+	/** Returned with 409 when something already exists at the new path of a rename or move, so choose another path, since nothing is replaced. */
+	DESTINATION_EXISTS: "DESTINATION_EXISTS",
 	/** Returned with 404, or 400 for a file, when an application, a database or a file could not be deleted, so try again. */
 	DELETE_FAILED: "DELETE_FAILED",
 	/** Returned with 404 when no file or directory exists at the given path, so check the path. */
@@ -283,7 +287,7 @@ export const APIErrorCode = {
 	GIT_REF_NOT_SUPPORTED: "GIT_REF_NOT_SUPPORTED",
 
 	// Network / domains
-	/** Returned with 400 when the custom domain is not a fully qualified domain name, so send one such as `app.example.com`. */
+	/** Returned with 400 when the custom domain is not a fully qualified domain name, so send one such as `app.example.com`. Wildcards are not accepted. */
 	INVALID_DOMAIN: "INVALID_DOMAIN",
 	/** Was returned with 400 when the configuration file set a subdomain that could not be applied. No REST route sends it anymore, and a website's configuration file without `SUBDOMAIN` now gets `SUBDOMAIN_REQUIRED`. */
 	CANNOT_SET_SUBDOMAIN: "CANNOT_SET_SUBDOMAIN",
@@ -297,6 +301,8 @@ export const APIErrorCode = {
 	NO_CUSTOM_DOMAIN: "NO_CUSTOM_DOMAIN",
 	/** Returned with 409 when the domain is attached to an application of another account, or to one your credentials cannot reach, so use another domain. */
 	DOMAIN_ALREADY_EXISTS: "DOMAIN_ALREADY_EXISTS",
+	/** Returned with 403 the first time your account uses a custom domain, with the TXT record to create in `message` and `record`, so create it at your DNS provider and try again. */
+	DOMAIN_NOT_VERIFIED: "DOMAIN_NOT_VERIFIED",
 	/** Returned with 400 when the custom domain is a Square Cloud domain, so use a domain you own. */
 	RESERVED_DOMAIN: "RESERVED_DOMAIN",
 	/** Returned with 403 when the domain already serves as many applications as your plan allows, which is 2 on Standard, 5 on Pro and 10 on Enterprise, so remove it from another application or upgrade the plan. */
@@ -329,6 +335,8 @@ export const APIErrorCode = {
 	// Snapshots
 	/** Returned with 404 when the snapshot could not be captured, so try again later. */
 	SNAPSHOT_FAILED: "SNAPSHOT_FAILED",
+	/** Returned with 404 when the files of the application add up to more than 10 GB, the most a snapshot holds, so delete files you do not need and try again. */
+	SNAPSHOT_TOO_LARGE: "SNAPSHOT_TOO_LARGE",
 	/** Returned with 404 when the snapshot to restore does not exist or you cannot reach it, so take `snapshotId` and `versionId` from the snapshot listing. */
 	SNAPSHOT_NOT_FOUND: "SNAPSHOT_NOT_FOUND",
 	/** Returned with 202 when a snapshot takes longer than about 90 seconds and keeps being generated, so look for it in the snapshot listing about 2 minutes later instead of creating another one. */
@@ -361,7 +369,7 @@ export const APIErrorCode = {
 	DATABASE_CREATION_FAILED: "DATABASE_CREATION_FAILED",
 	/** Returned with 400 when `type` is not `mongo`, `mysql`, `redis` or `postgres`, so send one of them. */
 	INVALID_DATABASE_TYPE: "INVALID_DATABASE_TYPE",
-	/** Returned with 400 when `version` is not supported for the chosen engine, so choose a supported version. */
+	/** Returned with 400 when `version` is missing or is not a string, so send one. A version the engine does not list creates its latest instead. */
 	INVALID_DATABASE_VERSION: "INVALID_DATABASE_VERSION",
 	/** Returned with 400 when `reset` is neither `password` nor `certificate`, so send one of them. */
 	INVALID_RESET_TYPE: "INVALID_RESET_TYPE",
@@ -429,7 +437,7 @@ export const APIErrorCode = {
 	EXPLORER_TIMEOUT: "EXPLORER_TIMEOUT",
 	/** Sent by the dashboard's database explorer when it does not support the engine or the operation. */
 	EXPLORER_UNSUPPORTED: "EXPLORER_UNSUPPORTED",
-	/** Sent by the dashboard's yearly retrospective when the account has none. */
+	/** @deprecated The API no longer sends it. */
 	RETROSPECTIVE_NOT_FOUND: "RETROSPECTIVE_NOT_FOUND",
 
 	// Square Cloud AI agent

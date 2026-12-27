@@ -19,7 +19,7 @@
 <tr>
 <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.squarecloud.app/png/github/tile/types-dark.png"><img alt="A type with its fields" src="https://cdn.squarecloud.app/png/github/tile/types-light.png" width="100%"></picture><br><b>Requests and responses</b><br>Every route of the REST API.</td>
 <td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.squarecloud.app/png/github/tile/lint-dark.png"><img alt="An editor that underlines a mistake" src="https://cdn.squarecloud.app/png/github/tile/lint-light.png" width="100%"></picture><br><b>Mistakes found early</b><br>The compiler checks before you run.</td>
-<td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.squarecloud.app/png/github/tile/braces-dark.png"><img alt="Two braces" src="https://cdn.squarecloud.app/png/github/tile/braces-light.png" width="100%"></picture><br><b>Only types</b><br>Nothing is added to your bundle.</td>
+<td width="33%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="https://cdn.squarecloud.app/png/github/tile/braces-dark.png"><img alt="Two braces" src="https://cdn.squarecloud.app/png/github/tile/braces-light.png" width="100%"></picture><br><b>Only types</b><br>Types add nothing to your bundle.</td>
 </tr>
 </table>
 

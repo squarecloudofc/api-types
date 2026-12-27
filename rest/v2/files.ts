@@ -62,15 +62,16 @@ export interface RESTPutAPIFileUpsertJSONBody {
 export type RESTPutAPIFileUpsertResultPayload = APIPayloadStatusOnly;
 
 /**
- * Body of `PATCH /v2/apps/{appId}/files`, which renames or moves a file. The
- * two paths must be valid and different.
+ * Body of `PATCH /v2/apps/{appId}/files`, which renames or moves a file or a
+ * folder. The two paths must be valid and different. Nothing is replaced: a
+ * `to` that already exists fails with 409 `DESTINATION_EXISTS`.
  *
  * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/filemanager/patch
  */
 export interface RESTPatchAPIFileMoveJSONBody {
-	/** The absolute path of the file to move. */
+	/** The absolute path of the file or folder to move. */
 	path: string;
-	/** The absolute path to move the file to. */
+	/** The absolute path to move it to. */
 	to: string;
 }
 
@@ -78,12 +79,13 @@ export interface RESTPatchAPIFileMoveJSONBody {
 export type RESTPatchAPIFileMoveResultPayload = APIPayloadStatusOnly;
 
 /**
- * Body of `DELETE /v2/apps/{appId}/files`, which deletes a file.
+ * Body of `DELETE /v2/apps/{appId}/files`, which deletes a file or
+ * a folder.
  *
  * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/filemanager/delete
  */
 export interface RESTDeleteAPIFileDeleteJSONBody {
-	/** The absolute path of the file to delete. */
+	/** The absolute path of the file or folder to delete. */
 	path: string;
 }
 

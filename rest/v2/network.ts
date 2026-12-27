@@ -1,4 +1,8 @@
-import type { APIPayloadStatusOnly, ISODateString } from "../../common/v2";
+import type {
+	APIErrorCode,
+	APIPayloadStatusOnly,
+	ISODateString,
+} from "../../common/v2";
 
 /**
  * Body of `POST /v2/apps/{appId}/network/custom`, which sets or removes the
@@ -9,18 +13,43 @@ import type { APIPayloadStatusOnly, ISODateString } from "../../common/v2";
  * `NOT_A_WEBSITE`. You can claim a new domain up to 10 times every 5 minutes
  * and 50 times a day, and make up to 30 calls every 5 minutes.
  *
+ * The first time your account uses a domain, the call fails with 403
+ * `DOMAIN_NOT_VERIFIED` and attaches nothing. Create the TXT record it
+ * returns at your DNS provider, then send the same call again.
+ *
  * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/network/custom
  */
 export interface RESTPostAPINetworkCustomDomainJSONBody {
 	/**
 	 * The fully qualified domain to attach, or `@` to remove the current one.
-	 * Square Cloud domains are refused with 400 `RESERVED_DOMAIN`.
+	 * Square Cloud domains are refused with 400 `RESERVED_DOMAIN`, and
+	 * wildcards such as `*.example.com` with 400 `INVALID_DOMAIN`.
 	 */
 	custom: string;
 }
 
-/** Response of `POST /v2/apps/{appId}/network/custom`. */
-export type RESTPostAPINetworkCustomDomainResultPayload = APIPayloadStatusOnly;
+/**
+ * Response of `POST /v2/apps/{appId}/network/custom`.
+ *
+ * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/network/custom
+ */
+export interface RESTPostAPINetworkCustomDomainResultPayload
+	extends APIPayloadStatusOnly {
+	/** Why the call failed. It is absent on success. */
+	code?: APIErrorCode | (string & {});
+	/** Details of the failure, when there are any. */
+	message?: string;
+	/**
+	 * The DNS record that proves the domain is yours, sent only with
+	 * `DOMAIN_NOT_VERIFIED`. It is always the same for your account and domain.
+	 */
+	record?: {
+		type: "txt";
+		/** The name of the record, such as `_squarecloud-verify.example.com`. */
+		name: string;
+		value: string;
+	};
+}
 
 /**
  * Response of `POST /v2/apps/{appId}/network/purge_cache`, which purges the
@@ -35,8 +64,9 @@ export type RESTPostAPINetworkPurgeCacheResultPayload = APIPayloadStatusOnly;
  * routes require.
  *
  * Network data is kept for 7 days, and a `start` before the application was
- * created is moved to its creation date. A missing, malformed or reversed
- * window fails with 400 `INVALID_TIME_RANGE`.
+ * created is moved to its creation date. A window under one hour covers
+ * exactly the minutes you ask for. A missing, malformed or reversed window
+ * fails with 400 `INVALID_TIME_RANGE`.
  *
  * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/network/analytics
  * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/network/errors

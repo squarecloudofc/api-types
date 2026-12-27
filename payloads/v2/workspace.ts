@@ -20,11 +20,7 @@ import type { DatabaseType } from "./database";
  * @see https://docs.squarecloud.app/en/api-reference/endpoint/workspace/get
  */
 export type WorkspaceMemberGroup =
-	| "owner"
-	| "admin"
-	| "maintain"
-	| "manager"
-	| "view";
+	"owner" | "admin" | "maintain" | "manager" | "view";
 /** The {@link WorkspaceMemberGroup} values by name. */
 export const WorkspaceMemberGroup = {
 	Owner: "owner",
@@ -71,6 +67,11 @@ export interface APIWorkspaceMember {
 	 * the owner and active admins see it.
 	 */
 	last_active_at?: ISODateString | null;
+	/**
+	 * Whether the member has two-factor authentication on. Only the owner
+	 * sees it, on `GET /v2/workspaces/{workspaceId}`.
+	 */
+	two_factor?: boolean;
 }
 
 /**
@@ -137,14 +138,7 @@ export type WorkspaceIconName =
 
 /** The color of a workspace icon. */
 export type WorkspaceIconColor =
-	| "blue"
-	| "violet"
-	| "pink"
-	| "red"
-	| "orange"
-	| "amber"
-	| "green"
-	| "teal";
+	"blue" | "violet" | "pink" | "red" | "orange" | "amber" | "green" | "teal";
 
 /**
  * The icon the owner chose for a workspace.
@@ -189,6 +183,14 @@ export interface APIWorkspace {
 	createdAt: ISODateString;
 	/** What the owner's plan offers the members. Only `GET /v2/workspaces/{workspaceId}` sends it. */
 	owner_features?: APIWorkspaceOwnerFeatures;
+	/** Whether members need two-factor authentication on their account to use the workspace. It is absent when not required. */
+	require_2fa?: boolean;
+	/**
+	 * Present when the workspace requires two-factor authentication and your
+	 * account does not have it. `applications` and `databases` are then empty.
+	 * Only `GET /v2/workspaces` sends it.
+	 */
+	locked?: "two_factor";
 }
 
 /** The response envelope that carries an {@link APIWorkspace}. */
@@ -222,6 +224,8 @@ export interface APIWorkspaceUpdatedResponse {
 	name: string;
 	/** The workspace icon, or `null` when the workspace has none. */
 	icon: APIWorkspaceIcon | null;
+	/** Whether members need two-factor authentication to use the workspace. */
+	require_2fa?: boolean;
 }
 
 /** The response envelope that carries an {@link APIWorkspaceUpdatedResponse}. */

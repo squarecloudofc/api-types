@@ -2,9 +2,9 @@
 	"name": "@squarecloud/api-types",
 	"version": "5.2.0",
 	"private": false,
-	"description": "Typings for Square Cloud API",
+	"description": "TypeScript types for the Square Cloud REST API: requests, responses and error codes, to call the API without an SDK.",
 	"homepage": "https://github.com/squarecloudofc/api-types#readme",
-	"packageManager": "pnpm@12.28.0",
+	"packageManager": "pnpm@12.31.0",
 	"exports": {
 		"./v*": {
 			"types": "./v*.d.ts",
@@ -43,11 +43,23 @@
 		"url": "git+https://github.com/squarecloudofc/api-types.git"
 	},
 	"keywords": [
-		"square",
 		"squarecloud",
-		"api",
+		"square cloud",
 		"squarecloud api",
-		"types"
+		"api types",
+		"typescript",
+		"types",
+		"typings",
+		"type definitions",
+		"rest api",
+		"api client",
+		"error codes",
+		"cloud",
+		"hosting",
+		"deploy",
+		"database",
+		"discord bot",
+		"nodejs"
 	],
 	"author": {
 		"name": "Square Cloud",
@@ -74,9 +86,9 @@
 	],
 	"sideEffects": false,
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.10",
-		"@changesets/cli": "^3.1.0",
-		"tsdown": "^0.23.9",
-		"typescript": "^7.0.2"
+		"@biomejs/biome": "^2.6.12",
+		"@changesets/cli": "^3.2.0",
+		"tsdown": "^0.23.13",
+		"typescript": "^7.1.2"
 	}
 }

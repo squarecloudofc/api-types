@@ -7,12 +7,7 @@ import type { APIPayload, ISODateString } from "../../common/v2";
  * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/deploy/list
  */
 export type DeploymentState =
-	| "pending"
-	| "clone"
-	| "commit"
-	| "restarting"
-	| "success"
-	| "error";
+	"pending" | "clone" | "commit" | "restarting" | "success" | "error";
 /** The {@link DeploymentState} values by name. */
 export const DeploymentState = {
 	Pending: "pending",

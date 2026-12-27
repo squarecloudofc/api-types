@@ -24,9 +24,10 @@ export interface RESTPostAPIWorkspaceJSONBody {
 }
 
 /**
- * Body of `PATCH /v2/workspaces`, which renames a workspace or changes its
- * icon. Send at least one of `name` and `icon`, or the update fails with 400
- * `INVALID_INPUT`. Only the owner can update it, once every 10 seconds.
+ * Body of `PATCH /v2/workspaces`, which changes the name, the icon or the
+ * two-factor requirement of a workspace. Send at least one of `name`, `icon`
+ * and `require_2fa`, or the update fails with 400 `INVALID_INPUT`. Only the
+ * owner can update it, once every 10 seconds.
  *
  * @see https://docs.squarecloud.app/en/api-reference/endpoint/workspace/update
  */
@@ -36,6 +37,8 @@ export interface RESTPatchAPIWorkspaceJSONBody {
 	name?: string;
 	/** The new icon, or `null` to remove it. Other values fail with 400 `INVALID_ICON`. */
 	icon?: APIWorkspaceIcon | null;
+	/** Whether members need two-factor authentication. Only a dashboard session can send it: an API key gets 403 `ACCESS_DENIED`. */
+	require_2fa?: boolean;
 }
 
 /**

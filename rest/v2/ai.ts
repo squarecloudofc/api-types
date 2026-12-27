@@ -1,10 +1,22 @@
 /**
- * A text part of a chat message. Parts of one message are joined with a line
- * break. Image, audio and file parts are refused.
+ * A text part of a chat message. The text parts of one message are joined with
+ * a line break. Audio and file parts are refused.
  */
 export interface APIAIChatTextPart {
 	type: "text";
 	text: string;
+}
+
+/**
+ * An image of a user message. A request takes at most 3 images, counting every
+ * message in it. A GIF is read by its first frame.
+ */
+export interface APIAIChatImagePart {
+	type: "image_url";
+	image_url: {
+		/** A public `https` link, or a `data:image/<jpeg|png|webp|gif>;base64,...` URL of up to 2 MB. */
+		url: string;
+	};
 }
 
 /** A call to one of your tools, in the OpenAI function-calling format. */
@@ -21,8 +33,8 @@ export interface APIAIChatToolCall {
 /** One message of a chat, in the OpenAI format. */
 export interface APIAIChatMessage {
 	role: "system" | "user" | "assistant" | "tool";
-	/** A string, or text parts joined with a line break. */
-	content?: string | APIAIChatTextPart[];
+	/** A string, or parts: text, joined with a line break, and images, in user messages only. */
+	content?: string | (APIAIChatTextPart | APIAIChatImagePart)[];
 	/** On an assistant message, the tool calls that the `tool` messages after it answer. */
 	tool_calls?: APIAIChatToolCall[];
 	/** On a `tool` message, the id of the tool call it answers. Required there. */
@@ -35,11 +47,7 @@ export interface APIAIChatMessage {
  * counts as completion tokens, and its text is never returned.
  */
 export type APIAIReasoningEffort =
-	| "none"
-	| "minimal"
-	| "low"
-	| "medium"
-	| "high";
+	"none" | "minimal" | "low" | "medium" | "high";
 
 /**
  * Body of `POST /v2/ai/chat/completions`, the OpenAI-compatible chat

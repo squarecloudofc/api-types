@@ -24,9 +24,9 @@ export interface RESTPostAPIDatabaseJSONBody {
 	memory: number;
 	type: DatabaseType;
 	/**
-	 * A version the chosen engine supports, either the full version or a
-	 * major or minor prefix such as `"8"`. See the Square Cloud docs for the
-	 * versions each engine accepts.
+	 * The engine version, either the full version or a major or minor prefix
+	 * such as `"8"`. See the Square Cloud docs for the versions each engine
+	 * accepts. Any other version creates the engine's latest.
 	 */
 	version: string;
 }

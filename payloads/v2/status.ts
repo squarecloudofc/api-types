@@ -10,12 +10,7 @@ import type {
  * @see https://docs.squarecloud.app/en/api-reference/endpoint/apps/status
  */
 export type ApplicationStatus =
-	| "exited"
-	| "created"
-	| "starting"
-	| "restarting"
-	| "deleting"
-	| "running";
+	"exited" | "created" | "starting" | "restarting" | "deleting" | "running";
 /** The {@link ApplicationStatus} values by name. */
 export const ApplicationStatus = {
 	Exited: "exited",
